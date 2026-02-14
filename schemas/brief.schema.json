@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProductOS Brief",
+  "type": "object",
+  "required": [
+    "title",
+    "problem",
+    "icp",
+    "user_job",
+    "current_alternatives",
+    "why_now",
+    "constraints",
+    "success_metrics",
+    "assumptions",
+    "non_goals",
+    "decision_needed"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "problem": {
+      "type": "string"
+    },
+    "icp": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "user_job": {
+      "type": "string"
+    },
+    "current_alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "why_now": {
+      "type": "string"
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "string"
+        },
+        "engineering": {
+          "type": "string"
+        },
+        "security": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "success_metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "metric",
+          "target"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "target": {}
+        },
+        "additionalProperties": false
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "assumption",
+          "confidence_1_5"
+        ],
+        "properties": {
+          "assumption": {
+            "type": "string"
+          },
+          "confidence_1_5": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "non_goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_needed": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

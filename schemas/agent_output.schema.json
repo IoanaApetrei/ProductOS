@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProductOS Agent Output",
+  "type": "object",
+  "required": [
+    "agent",
+    "run_id",
+    "summary",
+    "analysis",
+    "risks",
+    "opportunities",
+    "unknowns",
+    "key_questions",
+    "recommendation"
+  ],
+  "properties": {
+    "agent": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "analysis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "severity_1_5",
+          "mitigation"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "severity_1_5": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "mitigation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "impact_1_5",
+          "how_to_capture"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "impact_1_5": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "how_to_capture": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "key_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": [
+        "decision",
+        "scope",
+        "next_steps"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "go",
+            "no_go",
+            "pivot"
+          ]
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,68 @@
+# Example OpenCode workflow skeleton
+# Adapt fields/keys to match your OpenCode version.
+# Contract: files in -> files out.
+
+name: productos
+version: 1
+
+inputs:
+  project: "<set-your-project-folder-name>"
+  run_id: "<YYYY-MM-DDTHHMM>"
+
+paths:
+  project_dir: "memory/projects/{{project}}"
+  run_dir: "memory/projects/{{project}}/runs/{{run_id}}"
+
+steps:
+  - id: capital_allocator
+    prompt: "opencode/prompts/10-capital-allocator.md"
+    read:
+      - "{{project_dir}}/brief.json"
+      - "{{project_dir}}/context/notes.md"
+    write_json: "{{run_dir}}/10-capital-allocator.json"
+
+  - id: market_reallist
+    prompt: "opencode/prompts/11-market-realist.md"
+    read:
+      - "{{project_dir}}/brief.json"
+      - "{{project_dir}}/context/notes.md"
+    write_json: "{{run_dir}}/11-market-realist.json"
+
+  - id: systems_architect
+    prompt: "opencode/prompts/12-systems-architect.md"
+    read:
+      - "{{project_dir}}/brief.json"
+      - "{{project_dir}}/context/notes.md"
+    write_json: "{{run_dir}}/12-systems-architect.json"
+
+  - id: growth_designer
+    prompt: "opencode/prompts/13-growth-designer.md"
+    read:
+      - "{{project_dir}}/brief.json"
+      - "{{project_dir}}/context/notes.md"
+    write_json: "{{run_dir}}/13-growth-designer.json"
+
+  - id: red_team
+    prompt: "opencode/prompts/14-red-team.md"
+    read:
+      - "{{project_dir}}/brief.json"
+      - "{{project_dir}}/context/notes.md"
+    write_json: "{{run_dir}}/14-red-team.json"
+
+  - id: chief_of_staff_synthesis
+    prompt: "opencode/prompts/90-chief-of-staff.md"
+    read:
+      - "{{project_dir}}/brief.json"
+      - "{{project_dir}}/context/notes.md"
+      - "{{run_dir}}/*.json"
+    write_json: "{{run_dir}}/90-synthesis.json"
+
+  # Depending on OpenCode, you may need a separate step to generate decision.md.
+  # Some systems allow multi-file outputs; if so, have the CoS write both.
+  - id: chief_of_staff_memo
+    prompt: "tools/render_decision_memo.md"
+    read:
+      - "{{project_dir}}/brief.json"
+      - "{{run_dir}}/90-synthesis.json"
+      - "{{run_dir}}/*.json"
+    write_text: "{{run_dir}}/decision.md"

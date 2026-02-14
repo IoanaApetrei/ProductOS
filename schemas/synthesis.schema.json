@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProductOS Synthesis",
+  "type": "object",
+  "required": [
+    "run_id",
+    "title",
+    "decision",
+    "rationale",
+    "recommended_scope",
+    "out_of_scope",
+    "milestones_30_60_90",
+    "top_risks",
+    "top_unknowns",
+    "validation_plan",
+    "kill_criteria",
+    "agent_disagreements"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "go",
+        "no_go",
+        "pivot"
+      ]
+    },
+    "rationale": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "milestones_30_60_90": {
+      "type": "object",
+      "required": [
+        "day_30",
+        "day_60",
+        "day_90"
+      ],
+      "properties": {
+        "day_30": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "day_60": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "day_90": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "top_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "top_unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_plan": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kill_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agent_disagreements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "topic",
+          "positions",
+          "resolution"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resolution": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Template: Feature / Initiative",
+  "problem": "Describe the problem in 1\u20133 sentences.",
+  "icp": [
+    "Primary persona",
+    "Secondary persona (optional)"
+  ],
+  "user_job": "What job is the user trying to get done?",
+  "current_alternatives": [
+    "How do they solve it today?"
+  ],
+  "why_now": "Why is this important now (timing/trigger)?",
+  "constraints": {
+    "time": "e.g. 6 weeks",
+    "engineering": "e.g. 2 engineers",
+    "security": "e.g. no new third-party data processors"
+  },
+  "success_metrics": [
+    {
+      "metric": "metric_name",
+      "target": "target_value"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption": "Assumption statement",
+      "confidence_1_5": 3
+    }
+  ],
+  "non_goals": [
+    "What is explicitly not included?"
+  ],
+  "decision_needed": "Go / No-go + recommended scope",
+  "links": [
+    "Optional: links to docs/tickets/etc."
+  ]
+}

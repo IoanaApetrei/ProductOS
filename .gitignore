@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Optional: keep runs versioned; do not ignore memory by default.
